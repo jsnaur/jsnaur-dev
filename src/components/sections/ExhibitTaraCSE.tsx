@@ -71,7 +71,7 @@ function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="-my-2 inline-flex min-h-9 items-center rounded px-2 text-[11px] font-medium uppercase tracking-[0.12em] text-paper-400 transition-colors hover:bg-ink-700 hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
+              className="-my-2.5 inline-flex min-h-11 items-center rounded px-2 text-[11px] font-medium uppercase tracking-[0.12em] text-paper-400 transition-colors hover:bg-ink-700 hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
               aria-label="View the full TaraCSE landing page"
             >
               Full page

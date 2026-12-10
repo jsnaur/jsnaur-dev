@@ -48,7 +48,8 @@ export function SocialStack() {
             <Icon />
             <span
               aria-hidden
-              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-ink-700 bg-ink-900 px-2 py-1 text-[11px] text-paper-200 opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover/tile:translate-y-0 group-hover/tile:opacity-100 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100"
+              // No hover, no tooltip: on narrow phones the hidden label pushed the page sideways.
+              className="pointer-events-none absolute [@media(hover:none)]:hidden bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-ink-700 bg-ink-900 px-2 py-1 text-[11px] text-paper-200 opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover/tile:translate-y-0 group-hover/tile:opacity-100 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100"
             >
               {tip}
             </span>

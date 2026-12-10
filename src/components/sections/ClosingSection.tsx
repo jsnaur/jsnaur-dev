@@ -130,7 +130,7 @@ export function ClosingSection() {
           <p className={`${EYEBROW} mt-10`}>Email</p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-3 inline-block break-words font-display text-[1.45rem] text-paper-50 underline decoration-ink-600 decoration-1 underline-offset-[6px] sm:underline-offset-[10px] transition-colors hover:decoration-paper-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400 sm:text-5xl lg:text-6xl"
+            className="mt-2 inline-block break-words py-1.5 font-display text-[1.45rem] text-paper-50 underline decoration-ink-600 decoration-1 underline-offset-[6px] sm:underline-offset-[10px] transition-colors hover:decoration-paper-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400 sm:text-5xl lg:text-6xl"
           >
             {profile.email}
           </a>

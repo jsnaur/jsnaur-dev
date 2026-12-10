@@ -45,7 +45,7 @@ function ProjectPanel({ project, tagline, onOpen }: { project: AwardProject; tag
               type="button"
               onClick={() => onOpen({ src: project.design.src, alt: project.design.alt })}
               aria-label="View the full landing page design"
-              className="whitespace-nowrap -my-2 rounded px-2 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-paper-400 transition-colors hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
+              className="whitespace-nowrap -my-2.5 min-h-11 rounded px-2 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-paper-400 transition-colors hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
             >
               <span className="sm:hidden">Open</span>
               <span className="hidden sm:inline">Full page</span>

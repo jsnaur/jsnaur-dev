@@ -305,7 +305,8 @@ export function MockupCarousel({
               animate={active ? { width: 24, opacity: 1 } : { width: 6, opacity: 0.5 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
               className={cn(
-                "h-1.5 rounded-full",
+                // The dot stays 6px; the after: layer gives a thumb 44px of height to hit.
+                "relative h-1.5 rounded-full after:absolute after:-inset-x-1 after:-inset-y-[19px]",
                 active ? TONE_DOT_ACTIVE[tone] : "bg-ink-700 hover:bg-ink-500",
               )}
             />

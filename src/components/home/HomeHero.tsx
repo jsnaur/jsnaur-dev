@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import { Button } from "@/components/ui/Button";
 import { SocialStack } from "@/components/ui/SocialStack";
+import { PortraitChat } from "@/components/home/PortraitChat";
 
 const nameLines = ["Jesnar", "Tindogan"];
 
@@ -9,9 +9,9 @@ export function HomeHero() {
   return (
     <section
       id="intro"
-      className="border-b border-ink-700 px-6 pb-16 pt-12 sm:px-10 sm:pt-16 lg:px-14 lg:pb-24 lg:pt-24"
+      className="border-b border-ink-700 px-6 pb-16 pt-5 sm:px-10 sm:pt-10 lg:px-14 lg:pb-20 lg:pt-14"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
           <p
             className="anim-fade-in text-[12px] font-medium uppercase tracking-[0.14em] text-paper-600"
@@ -73,27 +73,20 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <figure
-            className="anim-fade-up mx-auto max-w-sm lg:ml-auto lg:max-w-none"
-            style={{ animationDelay: "0.2s" }}
-          >
-            <div className="overflow-hidden rounded-lg border border-ink-700 bg-ink-900">
-              <Image
-                src="/jsnaur-portrait.png"
-                alt="Portrait of Jesnar Tindogan"
-                width={520}
-                height={680}
-                priority
-                sizes="(max-width: 1024px) 384px, 420px"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-            <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] text-paper-600">
-              <span>{profile.location}</span>
-              <span>Open to work</span>
-            </figcaption>
-          </figure>
+        {/* On phones the face and its bubble come first; the name follows. */}
+        <div
+          className="anim-fade-up order-first mx-auto w-full max-w-md lg:order-none lg:col-span-5 lg:mr-0"
+          style={{ animationDelay: "0.2s" }}
+        >
+          <PortraitChat
+            alt="Portrait of Jesnar Tindogan"
+            caption={
+              <figcaption className="mt-3 hidden items-center justify-between font-mono text-[11px] text-paper-600 lg:flex">
+                <span>{profile.location}</span>
+                <span>Open to work</span>
+              </figcaption>
+            }
+          />
         </div>
       </div>
     </section>

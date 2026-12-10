@@ -65,8 +65,8 @@ export function ThemeSwitch({ layoutGroup, size = "sm" }: { layoutGroup: string;
   );
 }
 
-/** For the collapsed rail: one button that steps Light, Dark, System. */
-export function ThemeCycleButton() {
+/** For the collapsed rail and the phone top bar: one button that steps Light, Dark, System. */
+export function ThemeCycleButton({ size = "sm" }: { size?: "sm" | "lg" }) {
   const pref = useThemePref();
   const i = OPTIONS.findIndex((o) => o.value === pref);
   const current = OPTIONS[i];
@@ -79,7 +79,8 @@ export function ThemeCycleButton() {
       aria-label={`Theme: ${current.label}. Switch to ${next.label}`}
       title={`Theme: ${current.label}`}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-full text-paper-400 transition-colors hover:bg-ink-800 hover:text-paper-50",
+        "flex items-center justify-center rounded-full text-paper-400 transition-colors hover:bg-ink-800 hover:text-paper-50",
+        size === "lg" ? "h-11 w-11" : "h-9 w-9",
         focusRing,
       )}
     >

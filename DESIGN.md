@@ -33,13 +33,19 @@ They skim. The first screen and the first proof section decide whether they stay
 
 Direction changed on 2026-12-11 (owner's choice): a calm dark portfolio with a left
 sidebar, modelled on the layout, type and palette of martquirante.dev. Take the
-patterns, never that site's content or signature bits (its "hello, I'm" line and
-thought bubble). The old case-dossier style (brass, `§` eyebrows, serif headings,
+patterns, never that site's content, source, images, or lines (including its
+"hello, I'm" line). The old case-dossier style (brass, `§` eyebrows, serif headings,
 "Exhibit", fake filenames) is retired; remove it from sections as they are cleaned.
 
 - **Shell**: `SiteShell` wraps every route. Desktop: fixed left rail, 248px expanded,
   60px collapsed (preference saved), active tab has a 2px blue bar that slides between
-  tabs. Mobile: top bar plus a slide-in drawer (Escape, backdrop, and link clicks close).
+  tabs. Mobile: top bar (menu button, centered name, theme button) plus a slide-in
+  drawer with 52px rows (Escape, backdrop, swipe left, and link clicks close).
+- **Hero chat** (owner asked for it): a speech bubble above the Home portrait types
+  one line and the visitor picks a reply. Keep the bubble small, hugging its text
+  (owner's call, mostly for phones), so keep lines short. Our own look and lines, all in
+  `src/data/dialogue.ts`; every answer must be a fact the owner has given. On phones
+  the portrait and bubble come before the name.
 - **Routes** (data in `pages` in `src/data/portfolio.ts`): `/` overview, `/about`,
   `/projects`, `/awards`, `/leadership`, `/events`, `/contact`. Home previews the
   other tabs with a "See all" link each. Inner pages open with `PageHeader`

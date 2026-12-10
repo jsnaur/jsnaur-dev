@@ -92,7 +92,7 @@ export function EventsSection() {
                   onClick={() => setFilter(f)}
                   aria-pressed={active}
                   className={cn(
-                    "relative min-h-10 rounded-full border px-4 text-sm transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400",
+                    "relative min-h-11 rounded-full border px-4 text-sm transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400",
                     active ? "border-transparent text-ink-950" : "border-ink-700 text-paper-400 hover:border-ink-600 hover:text-paper-50",
                   )}
                 >

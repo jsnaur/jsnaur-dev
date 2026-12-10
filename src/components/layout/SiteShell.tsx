@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -60,18 +60,27 @@ function NavList({
   collapsed,
   layoutGroup,
   onNavigate,
+  roomy = false,
 }: {
   pathname: string;
   collapsed: boolean;
   layoutGroup: string;
   onNavigate?: () => void;
+  /** Taller, larger rows that deal in one after another, for the phone drawer. */
+  roomy?: boolean;
 }) {
   return (
     <ul className="flex flex-col gap-0.5">
-      {pages.map((p) => {
+      {pages.map((p, i) => {
         const active = isActive(pathname, p.href);
         return (
-          <li key={p.id} className="relative">
+          <motion.li
+            key={p.id}
+            className="relative"
+            initial={roomy ? { opacity: 0, x: -12 } : false}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.28, delay: 0.08 + i * 0.03, ease: EASE }}
+          >
             {active && (
               <motion.span
                 layoutId={`${layoutGroup}-active`}
@@ -88,7 +97,8 @@ function NavList({
               aria-current={active ? "page" : undefined}
               title={collapsed ? p.label : undefined}
               className={cn(
-                "relative flex h-11 items-center gap-3 px-[21px] text-[13px] transition-colors duration-150",
+                "relative flex items-center px-[21px] transition-colors duration-150",
+                roomy ? "h-[52px] gap-4 text-[15px]" : "h-11 gap-3 text-[13px]",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-400",
                 active ? "font-medium text-paper-50" : "text-paper-400 hover:text-paper-50",
               )}
@@ -103,7 +113,7 @@ function NavList({
                 {p.label}
               </span>
             </Link>
-          </li>
+          </motion.li>
         );
       })}
     </ul>
@@ -118,6 +128,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     () => false,
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const time = useManilaTime();
   const railWidth = collapsed ? RAIL_COLLAPSED : RAIL_EXPANDED;
 
@@ -129,9 +140,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Turning a tablet to landscape swaps in the rail; don't leave the page inert.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setDrawerOpen(false);
+    wide.addEventListener("change", onWide);
+    const menuButton = menuButtonRef.current;
     return () => {
       document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
       document.body.style.overflow = prev;
+      // Focus goes back where it came from, once the header is usable again.
+      requestAnimationFrame(() => menuButton?.focus({ preventScroll: true }));
     };
   }, [drawerOpen]);
 
@@ -201,23 +220,29 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-ink-700 bg-ink-950/90 pl-5 pr-2 backdrop-blur lg:hidden">
-        <Link
-          href="/"
-          className="text-[13px] font-semibold uppercase tracking-[0.08em] text-paper-50"
-        >
-          Jesnar Tindogan
-        </Link>
+      {/* Menu button sits on the same side the drawer opens from. */}
+      <header
+        inert={drawerOpen}
+        className="fixed inset-x-0 top-0 z-40 grid h-14 grid-cols-[44px_1fr_44px] items-center border-b border-ink-700 bg-ink-950/90 px-2 backdrop-blur lg:hidden"
+      >
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-label="Open menu"
           aria-expanded={drawerOpen}
           aria-controls="mobile-drawer"
-          className="flex h-11 w-11 items-center justify-center text-paper-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
+          className="flex h-11 w-11 items-center justify-center text-paper-200 transition-transform active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
         >
           <MenuIcon />
         </button>
+        <Link
+          href="/"
+          className="flex h-11 items-center justify-center justify-self-center px-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
+        >
+          Jesnar Tindogan
+        </Link>
+        <ThemeCycleButton size="lg" />
       </header>
 
       <AnimatePresence>
@@ -243,11 +268,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.32, ease: EASE }}
+              // Swipe it back the way it came. It follows the finger leftward only.
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={{ left: 1, right: 0 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -80 || info.velocity.x < -400) setDrawerOpen(false);
+              }}
             >
-              <div className="flex h-14 shrink-0 items-center justify-between border-b border-ink-700 pl-5 pr-2">
-                <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-paper-50">
-                  Jesnar Tindogan
-                </span>
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-700 pl-5 pr-2">
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-paper-600">Directory</p>
+                  <p className="mt-0.5 text-[15px] font-medium text-paper-50">Jesnar Tindogan</p>
+                </div>
                 <button
                   type="button"
                   autoFocus
@@ -258,11 +291,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <CloseIcon />
                 </button>
               </div>
-              <nav className="flex-1 overflow-y-auto py-4">
+              {/* touch-pan-y: without it the scroll area claims sideways swipes too. */}
+              <nav className="flex-1 touch-pan-y overflow-y-auto overflow-x-hidden overscroll-contain py-4">
                 <NavList
                   pathname={pathname}
                   collapsed={false}
                   layoutGroup="drawer"
+                  roomy
                   onNavigate={() => setDrawerOpen(false)}
                 />
               </nav>
@@ -282,6 +317,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <div
         id="content"
+        inert={drawerOpen}
         style={{ "--rail": `${railWidth}px` } as React.CSSProperties}
         className="pt-14 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:pl-[var(--rail)] lg:pt-0"
       >
