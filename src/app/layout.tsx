@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Inter } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
 // Inter carries every heading and paragraph; one family keeps the dark theme calm.
@@ -20,13 +21,13 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Jesnar Tindogan — Architecting Systems Today, Justice Tomorrow",
+  title: "Jesnar Tindogan | Architecting Systems Today, Justice Tomorrow",
   description:
-    "Portfolio of Jesnar Tindogan — full-stack engineer specializing in backend architecture, AI integration, and project leadership. Building scalable software today, preparing for law school tomorrow.",
+    "Portfolio of Jesnar Tindogan, a full-stack engineer specializing in backend architecture, AI integration, and project leadership. Building scalable software today, preparing for law school tomorrow.",
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Jesnar Tindogan — Portfolio",
+    title: "Jesnar Tindogan | Portfolio",
     description:
       "Architecting scalable systems today. Preparing for the justice system tomorrow.",
     url: siteUrl,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jesnar Tindogan — Portfolio",
+    title: "Jesnar Tindogan | Portfolio",
     description:
       "Architecting scalable systems today. Preparing for the justice system tomorrow.",
   },
@@ -48,10 +49,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // The init script sets the theme class before paint, so the server and
+    // client class lists differ on purpose.
     <html
       lang="en"
-      className={`${inter.variable} ${caveat.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${caveat.variable} dark h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full bg-ink-950 text-paper-50 font-sans">
         <SiteShell>{children}</SiteShell>
       </body>

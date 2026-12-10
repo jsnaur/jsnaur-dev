@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { profile } from "@/data/portfolio";
+import { profile, taracse } from "@/data/portfolio";
+import { getsmo } from "@/data/getsmo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import {
@@ -32,6 +33,8 @@ const elsewhere: Channel[] = [
 const buildChannels: Channel[] = [
   { label: "TikTok", handle: `@${profile.tiktokHandle}`, href: profile.tiktok, Icon: TikTokIcon },
   { label: "Facebook", handle: `@${profile.facebookHandle}`, href: profile.facebook, Icon: FacebookIcon },
+  { label: "TaraCSE on Facebook", handle: `@${taracse.facebookHandle}`, href: taracse.facebook, Icon: FacebookIcon },
+  { label: "Getsmo on Facebook", handle: `@${getsmo.facebookHandle}`, href: getsmo.facebook, Icon: FacebookIcon },
 ];
 
 function CopyEmail() {

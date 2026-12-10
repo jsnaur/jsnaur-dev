@@ -1,9 +1,11 @@
-/** Getsmo — the startup Jesnar co-founded. Facts only; add socials when provided. */
+/** Getsmo: the startup Jesnar co-founded. Facts only. */
 
 export const getsmo = {
   name: "Getsmo",
   url: "https://getsmo.tech",
   domain: "getsmo.tech",
+  facebook: "https://www.facebook.com/getsmo.tech",
+  facebookHandle: "getsmo.tech",
   role: "Co-founder and lead developer",
   headline: "Actually understand the subjects that decide your semester.",
   description:

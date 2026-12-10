@@ -7,6 +7,8 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { pages, profile } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
 import { CloseIcon, MenuIcon, NavIcon, PanelIcon } from "./NavIcons";
+import { PaperJetCursor } from "./PaperJetCursor";
+import { JetToggle, ThemeCycleButton, ThemeSwitch } from "./ThemeSwitch";
 
 const RAIL_COLLAPSED = 60;
 const RAIL_EXPANDED = 248;
@@ -178,16 +180,23 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <NavList pathname={pathname} collapsed={collapsed} layoutGroup="rail" />
         </nav>
 
-        <div
-          className={cn(
-            "shrink-0 border-t border-ink-700 px-5 py-4 font-mono text-[11px] text-paper-600 transition-opacity duration-200",
-            collapsed ? "opacity-0" : "opacity-100",
+        <div className="shrink-0 border-t border-ink-700">
+          {collapsed ? (
+            <div className="flex flex-col items-center gap-1 py-3">
+              <ThemeCycleButton />
+              <JetToggle />
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3 px-4 py-4">
+              <div className="flex items-center justify-between">
+                <ThemeSwitch layoutGroup="rail" />
+                <JetToggle />
+              </div>
+              <span className="whitespace-nowrap px-1 font-mono text-[11px] text-paper-600">
+                {time ? `${time} in ${profile.location}` : profile.location}
+              </span>
+            </div>
           )}
-          aria-hidden={collapsed}
-        >
-          <span className="whitespace-nowrap">
-            {time ? `${time} in ${profile.location}` : profile.location}
-          </span>
         </div>
       </aside>
 
@@ -257,8 +266,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   onNavigate={() => setDrawerOpen(false)}
                 />
               </nav>
-              <div className="border-t border-ink-700 px-5 py-4 font-mono text-[11px] text-paper-600">
-                {time ? `${time} in ${profile.location}` : profile.location}
+              <div className="flex flex-col gap-3 border-t border-ink-700 px-4 py-4">
+                <div className="flex items-center justify-between">
+                  <ThemeSwitch layoutGroup="drawer" size="lg" />
+                  <JetToggle />
+                </div>
+                <span className="px-1 font-mono text-[11px] text-paper-600">
+                  {time ? `${time} in ${profile.location}` : profile.location}
+                </span>
               </div>
             </motion.aside>
           </>
@@ -272,6 +287,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </div>
+
+      <PaperJetCursor />
     </MotionConfig>
   );
 }

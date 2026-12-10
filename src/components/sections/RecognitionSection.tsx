@@ -22,7 +22,7 @@ function ProjectPanel({ project, tagline, onOpen }: { project: AwardProject; tag
       <div className="lg:col-span-5">
         <div className="flex items-center gap-3">
           {project.logo && (
-            <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-ink-700 bg-paper-50">
+            <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-ink-700 bg-white">
               <Image src={project.logo} alt="" fill sizes="44px" className="object-contain p-1" />
             </span>
           )}
@@ -175,7 +175,7 @@ function AwardBlock({ award, index, onOpen }: { award: Award; index: string; onO
                 aria-label={`Open ${c.label}`}
                 className="group flex items-center gap-4 rounded-lg border border-ink-700 bg-ink-900/80 p-3 text-left transition-colors hover:border-ink-600"
               >
-                <span className="relative block aspect-[10/7] w-28 shrink-0 overflow-hidden rounded border border-ink-700 bg-paper-50">
+                <span className="relative block aspect-[10/7] w-28 shrink-0 overflow-hidden rounded border border-ink-700 bg-white">
                   <Image src={c.src} alt={c.alt} fill sizes="112px" className="object-cover" />
                 </span>
                 <span className="flex flex-col">

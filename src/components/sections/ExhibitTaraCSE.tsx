@@ -248,6 +248,7 @@ export function ExhibitTaraCSE() {
             links={[
               { label: `Visit ${taracse.domain}`, href: taracse.deployed, primary: true },
               { label: "Repository", href: taracse.github },
+              { label: "Facebook page", href: taracse.facebook },
             ]}
           />
         </Reveal>

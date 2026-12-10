@@ -18,7 +18,10 @@ export function GetsmoSection() {
               name={getsmo.name}
               line={`\u201C${getsmo.headline}\u201D`}
               role={getsmo.role}
-              links={[{ label: `Visit ${getsmo.domain}`, href: getsmo.url, primary: true }]}
+              links={[
+                { label: `Visit ${getsmo.domain}`, href: getsmo.url, primary: true },
+                { label: "Facebook page", href: getsmo.facebook },
+              ]}
             />
             <p className="mt-10 max-w-xl leading-relaxed text-paper-200">{getsmo.description}</p>
             </div>

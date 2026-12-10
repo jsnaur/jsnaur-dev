@@ -13,7 +13,7 @@ export const profile = {
   tiktok: "https://www.tiktok.com/@jesnarrr",
   tiktokHandle: "jesnarrr",
   resumeHref: "/Tindogan_Resume.pdf",
-  status: "Open to SWE internships & AI engineering roles",
+  status: "Open to partnerships, SWE and AI engineering roles, and other work that fits",
   building: ["TaraCSE"],
 } as const;
 
@@ -41,6 +41,8 @@ export const taracse = {
   github: "https://github.com/jsnaur/taracse",
   deployed: "https://taracse.tech/",
   domain: "taracse.tech",
+  facebook: "https://www.facebook.com/taracseofficial/",
+  facebookHandle: "taracseofficial",
   highlights: [
     "Architected a Next.js and Supabase platform alone, in TypeScript end to end.",
     "Built a custom RAG pipeline on Gemini embeddings and pgvector similarity search.",

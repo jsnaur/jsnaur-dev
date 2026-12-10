@@ -1,12 +1,9 @@
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import { Button } from "@/components/ui/Button";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
+import { SocialStack } from "@/components/ui/SocialStack";
 
 const nameLines = ["Jesnar", "Tindogan"];
-
-const iconLink =
-  "flex h-11 w-11 items-center justify-center rounded-md border border-ink-700 text-paper-200 transition-[background-color,color,transform] duration-150 hover:bg-ink-800 hover:text-paper-50 active:scale-[0.95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400";
 
 export function HomeHero() {
   return (
@@ -48,16 +45,16 @@ export function HomeHero() {
             className="anim-fade-up mt-6 max-w-xl text-base leading-relaxed text-paper-200 sm:text-[17px]"
             style={{ animationDelay: "0.42s" }}
           >
-            I&apos;m a 3rd-year Computer Engineering student building backend
+            I&apos;m a 4th-year Computer Engineering student building backend
             foundations and AI-integrated products today, in preparation for law
             school tomorrow. The same rigor that ships software ships arguments.
           </p>
 
           <p
-            className="anim-fade-up mt-6 flex items-center gap-2.5 text-sm text-paper-400"
+            className="anim-fade-up mt-6 flex items-start gap-2.5 text-sm text-paper-400"
             style={{ animationDelay: "0.48s" }}
           >
-            <span className="relative flex h-2 w-2">
+            <span className="relative mt-1.5 flex h-2 w-2 shrink-0">
               <span className="absolute inset-0 animate-ping rounded-full bg-verdict/60 motion-reduce:hidden" />
               <span className="relative h-2 w-2 rounded-full bg-verdict" />
             </span>
@@ -72,24 +69,7 @@ export function HomeHero() {
             <Button href={`mailto:${profile.email}`} variant="outline">
               Email me
             </Button>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className={iconLink}
-            >
-              <LinkedInIcon />
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className={iconLink}
-            >
-              <GitHubIcon />
-            </a>
+            <SocialStack />
           </div>
         </div>
 
