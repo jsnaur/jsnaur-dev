@@ -1,7 +1,6 @@
 /**
- * Events archive — community involvement, workshops, and facilitation.
- * `sortKey` is YYYYMM, used to order most-recent → oldest. Display uses
- * `timeframe` verbatim so months can read naturally ("May 2026", "Summer 2025").
+ * Events I ran or attended. `sortKey` is YYYYMM and orders newest first;
+ * `timeframe` is shown as written, so a bare year like "2025" is fine.
  */
 
 export type EventCategory = "Robotics" | "Cloud" | "Community" | "Design";
@@ -14,6 +13,7 @@ export type EventEntry = {
   sortKey: number; // YYYYMM
   role: string;
   blurb: string;
+  /** What the role covered: arenas run or topics taught. Shown after the role. */
   highlights: string[];
   images: string[];
 };
@@ -21,14 +21,14 @@ export type EventEntry = {
 export const events: EventEntry[] = [
   {
     id: "robocup-vismin",
-    title: "Robotics Summer Cup — Visayas × Mindanao",
+    title: "Robotics Summer Cup, Visayas and Mindanao",
     category: "Robotics",
     timeframe: "May 2026",
     sortKey: 202605,
-    role: "Facilitator — Line Tracing · RoboHockey",
+    role: "Facilitator",
     blurb:
-      "Inter-region summer cup pairing Visayas and Mindanao players. Ran line-tracing heats and the RoboHockey arena across the bracket.",
-    highlights: ["Line Tracing", "RoboHockey", "Inter-region bracket"],
+      "An inter-region summer cup for players from the Visayas and Mindanao. I ran the line-tracing heats and the RoboHockey arena.",
+    highlights: ["Line tracing", "RoboHockey"],
     images: [
       "/events/robocupVisMin1.jpg",
       "/events/robocupVisMin2.jpg",
@@ -41,9 +41,9 @@ export const events: EventEntry[] = [
     category: "Cloud",
     timeframe: "February 2026",
     sortKey: 202602,
-    role: "Participant — S3 · Lambda · IAM",
+    role: "Participant",
     blurb:
-      "Hands-on AWS workshop covering storage, serverless compute, and access control — building blocks for production cloud workloads.",
+      "A hands-on AWS workshop on storage, serverless compute, and access control.",
     highlights: ["Amazon S3", "AWS Lambda", "IAM policies"],
     images: [
       "/events/aws1.1.jpg",
@@ -57,10 +57,10 @@ export const events: EventEntry[] = [
     category: "Robotics",
     timeframe: "December 2025",
     sortKey: 202512,
-    role: "Facilitator — Sumobot · BoxBot · RoboHockey",
+    role: "Facilitator",
     blurb:
-      "Second iteration of the national robotics gauntlet. Hosted delegates from across the Philippines and ran three competitive arenas back-to-back.",
-    highlights: ["Sumobot arena", "BoxBot arena", "RoboHockey arena"],
+      "The second RoboQuest, a national robotics competition. We hosted delegates from across the Philippines and ran three arenas back to back.",
+    highlights: ["Sumobot", "BoxBot", "RoboHockey"],
     images: ["/events/roboquest2.1.jpg", "/events/roboquest2.2.jpg"],
   },
   {
@@ -69,10 +69,10 @@ export const events: EventEntry[] = [
     category: "Community",
     timeframe: "2025",
     sortKey: 202506,
-    role: "Member — GDG Community",
+    role: "Member",
     blurb:
-      "Local GDG chapter sessions — networking with developers, exposure to Google's developer platform, and community-led talks.",
-    highlights: ["Developer community", "Platform talks", "Networking"],
+      "Sessions with the local GDG chapter: meeting other developers, talks on Google's developer platform, and community-led sessions.",
+    highlights: [],
     images: ["/events/GDG1.jpg", "/events/GDG2.jpg", "/events/GDG3.jpg"],
   },
   {
@@ -81,9 +81,9 @@ export const events: EventEntry[] = [
     category: "Design",
     timeframe: "2025",
     sortKey: 202505,
-    role: "Participant — AI Design Systems · UI/UX User Stories",
+    role: "Participant",
     blurb:
-      "UXPH workshops on applying AI to design-system workflows and structuring product UX through user-story practice.",
+      "UXPH workshops on using AI in design-system work and on writing user stories for product UX.",
     highlights: ["AI for design systems", "UI/UX user stories"],
     images: ["/events/UXPH1.jpg"],
   },
@@ -93,10 +93,10 @@ export const events: EventEntry[] = [
     category: "Robotics",
     timeframe: "December 2024",
     sortKey: 202412,
-    role: "Facilitator — Sumobot · BoxBot · RoboHockey",
+    role: "Facilitator",
     blurb:
-      "Inaugural national robotics meet. Welcomed delegates from across the Philippines and ran the full three-arena rotation.",
-    highlights: ["Sumobot arena", "BoxBot arena", "RoboHockey arena"],
+      "The first RoboQuest, a national robotics competition. We welcomed delegates from across the Philippines and ran all three arenas.",
+    highlights: ["Sumobot", "BoxBot", "RoboHockey"],
     images: [
       "/events/roboquest1.1.jpg",
       "/events/roboquest1.2.jpg",

@@ -1,38 +1,133 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces — soft dark, never #000 */
-  --color-ink-950: #0e1525;
-  --color-ink-900: #131b2e;
-  --color-ink-800: #1a2338;
-  --color-ink-700: #232d47;
-  --color-ink-600: #364060;
+  /* Surfaces: true black base with neutral steps, matching the approved sample theme. */
+  --color-ink-950: #000000;
+  --color-ink-900: #0d0d0d;
+  --color-ink-800: #171717;
+  --color-ink-700: #262626;
+  --color-ink-600: #3a3a3a;
 
-  /* Navy — structural accent */
-  --color-navy-600: #243d70;
-  --color-navy-500: #2c4a8a;
-  --color-navy-400: #3d63b8;
-  --color-navy-300: #6b8dd6;
-  --color-navy-200: #a8bee5;
+  /* Accent: one blue, used for active states and the single focal point per view.
+     400 fills controls; 300 is the text-safe tint on black (WCAG AA at small sizes). */
+  --color-accent-500: #2563eb;
+  --color-accent-400: #3b82f6;
+  --color-accent-300: #60a5fa;
 
-  /* Brass — the warm "verdict" highlight (used sparingly) */
-  --color-brass-400: #c9a96e;
-  --color-brass-300: #e0c48e;
+  /* Legacy names kept so existing sections restyle without a rename sweep.
+     brass = accent, navy = neutral secondary. Rename during section cleanup. */
+  --color-brass-400: #3b82f6;
+  --color-brass-300: #60a5fa;
+  --color-navy-600: #262626;
+  --color-navy-500: #2a2a2a;
+  --color-navy-400: #525252;
+  --color-navy-300: #a3a3a3;
+  --color-navy-200: #d4d4d4;
 
-  /* Paper — text colors */
-  --color-paper-50: #f2f4f8;
-  --color-paper-200: #c9d1e0;
-  --color-paper-400: #8593ae;
-  --color-paper-600: #5a6680;
+  /* Text */
+  --color-paper-50: #ffffff;
+  --color-paper-200: #e5e5e5;
+  --color-paper-400: #a3a3a3;
+  --color-paper-600: #8a8a8a;
 
   /* Semantic */
-  --color-verdict: #4fb286;
-  --color-flag: #d97570;
+  --color-verdict: #22c55e;
+  --color-flag: #ef4444;
 
-  /* Typography */
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  /* Typography: Inter for everything, Caveat for rare handwritten notes, system mono for metadata. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Light theme: the same token names, re-pointed. Components never branch on
+   theme; every ink/paper utility reads these variables. Pairs stay inverted
+   (paper-50 text on ink-950 ground) so solid buttons and pills flip together. */
+html.light {
+  --color-ink-950: #ffffff;
+  --color-ink-900: #fafafa;
+  --color-ink-800: #f2f2f2;
+  --color-ink-700: #e4e4e4;
+  --color-ink-600: #cfcfcf;
+
+  /* 300 is the text tint; on white it must darken to stay AA (#1d4ed8 is 6.7:1). */
+  --color-accent-300: #1d4ed8;
+  --color-brass-300: #1d4ed8;
+
+  --color-navy-600: #e4e4e4;
+  --color-navy-500: #dcdcdc;
+  --color-navy-400: #a3a3a3;
+  --color-navy-300: #525252;
+  --color-navy-200: #2a2a2a;
+
+  --color-paper-50: #0a0a0a;
+  --color-paper-200: #262626;
+  --color-paper-400: #525252;
+  --color-paper-600: #6b6b6b;
+
+  --color-verdict: #16a34a;
+}
+
+/* The theme circle wipe replaces the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Paper jet cursor: hide the system arrow only while the jet is drawn, and
+   keep the text caret wherever someone is typing. */
+html.jet-cursor,
+html.jet-cursor * {
+  cursor: none !important;
+}
+html.jet-cursor input,
+html.jet-cursor textarea,
+html.jet-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Social deck (SocialStack). Tiles sit in a flat row by default; with a mouse
+   they fold into a stack (each tucked 7px further right, smaller and fainter)
+   and fan back out when the group is hovered or focused. The deck reserves only
+   its folded width, so fanning out never pushes the row sideways. */
+@media (hover: hover) and (pointer: fine) {
+  .social-deck {
+    width: calc(2.75rem + 2 * 7px);
+    overflow: visible;
+  }
+  .social-deck .deck-tile {
+    z-index: calc(10 - var(--i));
+    transform: translateX(calc(var(--i) * -43px)) scale(calc(1 - var(--i) * 0.08));
+    opacity: calc(1 - var(--i) * 0.28);
+    /* Closing: back tiles tuck in first, quick and without overshoot. */
+    transition:
+      transform 260ms cubic-bezier(0.32, 0.72, 0, 1) calc((2 - var(--i)) * 25ms),
+      opacity 200ms ease-out,
+      border-color 150ms,
+      color 150ms;
+  }
+  .social-stack:hover .deck-tile,
+  .social-stack:focus-within .deck-tile {
+    transform: none;
+    opacity: 1;
+    /* Opening: tiles deal out left to right with a small overshoot. */
+    transition:
+      transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--i) * 40ms),
+      opacity 220ms ease-out calc(var(--i) * 40ms),
+      border-color 150ms,
+      color 150ms;
+  }
+}
+
+@layer base {
+  /* Inter headings read best at medium weight with slight negative tracking.
+     In the base layer so an explicit tracking-* utility still wins. */
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
 }
 
 html,
@@ -46,8 +141,8 @@ body {
 
 /* Selection */
 ::selection {
-  background: var(--color-navy-500);
-  color: var(--color-paper-50);
+  background: var(--color-accent-500);
+  color: #ffffff;
 }
 
 /* Custom scrollbar (subtle, navy on ink) */
@@ -72,16 +167,24 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Offset anchor targets so they don't hide under the sticky TopNav (h-16 = 64px) */
+/* Anchor targets clear the 56px mobile top bar; desktop has no top bar, so a small gap is enough. */
 section[id],
+article[id],
 div[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 4.5rem;
+}
+@media (min-width: 1024px) {
+  section[id],
+  article[id],
+  div[id] {
+    scroll-margin-top: 1.5rem;
+  }
 }
 
 /* Column-rule grid background utility */
 .bg-columnrule {
   background-image:
-    linear-gradient(to right, rgba(108, 141, 214, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 96px 100%;
 }
 
@@ -124,6 +227,13 @@ div[id] {
   33%      { transform: translate(-50%, -50%) translate3d(40px, -20px, 0); }
   66%      { transform: translate(-50%, -50%) translate3d(-20px, 30px, 0); }
 }
+
+/* Line rises out of an overflow-hidden mask; used for the hero name. */
+@keyframes line-rise {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+.anim-line-rise { animation: line-rise 0.9s cubic-bezier(0.32, 0.72, 0, 1) both; }
 
 .anim-fade-up { animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-fade-in { animation: fade-in 0.7s ease-out both; }
@@ -187,11 +297,9 @@ div[id] {
 
 /* Magnetic / tilt — already used elsewhere, additive cursor highlight */
 .cursor-glow:hover {
-  box-shadow: 0 0 0 1px rgba(201, 169, 110, 0.35), 0 25px 60px -20px rgba(201, 169, 110, 0.25);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35), 0 25px 60px -20px rgba(59, 130, 246, 0.25);
 }
 
-/* Sections offset so anchor jumps clear the header chrome */
-section[id] { scroll-margin-top: 5rem; }
 
 /* Mockup floating system — transparent-PNG phone mockups drift gently in place.
    Three offset rhythms so a stack of phones never breathes in sync. */
@@ -223,8 +331,8 @@ section[id] { scroll-margin-top: 5rem; }
 
 /* Soft glow drop pulse — emphasis for case-numbers / verdict-style elements */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0); }
-  50%      { box-shadow: 0 0 0 6px rgba(201, 169, 110, 0.08); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  50%      { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.08); }
 }
 .anim-glow-pulse { animation: glow-pulse 4.5s ease-in-out infinite; }
 
@@ -233,8 +341,8 @@ section[id] { scroll-margin-top: 5rem; }
 .mockup-pedestal {
   background: radial-gradient(
     ellipse at center,
-    rgba(13, 21, 46, 0.55) 0%,
-    rgba(13, 21, 46, 0.25) 35%,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 35%,
     transparent 70%
   );
   filter: blur(8px);
@@ -276,9 +384,9 @@ section[id] { scroll-margin-top: 5rem; }
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(201, 169, 110, 0.25) 40%,
-    rgba(201, 169, 110, 0.5) 50%,
-    rgba(201, 169, 110, 0.25) 60%,
+    rgba(59, 130, 246, 0.25) 40%,
+    rgba(59, 130, 246, 0.5) 50%,
+    rgba(59, 130, 246, 0.25) 60%,
     transparent 100%
   );
   background-size: 200% 100%;
@@ -294,8 +402,8 @@ section[id] { scroll-margin-top: 5rem; }
 
 /* Border glow pulse — for active/highlighted cards */
 @keyframes border-glow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(107, 141, 214, 0.15), 0 0 20px -5px rgba(107, 141, 214, 0); }
-  50%      { box-shadow: 0 0 0 1px rgba(107, 141, 214, 0.4),  0 0 30px -5px rgba(107, 141, 214, 0.2); }
+  0%, 100% { box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15), 0 0 20px -5px rgba(59, 130, 246, 0); }
+  50%      { box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4),  0 0 30px -5px rgba(59, 130, 246, 0.2); }
 }
 .anim-border-glow { animation: border-glow 3.5s ease-in-out infinite; }
 

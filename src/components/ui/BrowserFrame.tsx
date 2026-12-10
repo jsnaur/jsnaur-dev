@@ -18,12 +18,12 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "relative rounded-xl border border-ink-700 bg-ink-900 shadow-[0_30px_80px_-30px_rgba(13,21,46,0.9)] overflow-hidden",
+        "relative rounded-xl border border-ink-700 bg-ink-900 overflow-hidden",
         className,
       )}
     >
       {/* Title bar */}
-      <div className="flex items-center gap-3 border-b border-ink-700 bg-ink-800/80 px-3 py-2">
+      <div className="flex items-center gap-3 border-b border-ink-700 bg-ink-800/80 px-3 py-2.5">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-ink-700" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink-700" />
@@ -35,7 +35,8 @@ export function BrowserFrame({
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="mx-auto flex h-6 max-w-[260px] items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-950/60 px-2 transition-colors hover:border-verdict/50 hover:bg-verdict/5 group"
+              // The after: layer makes the 24px address bar a 44px tap target.
+              className="relative mx-auto flex h-6 max-w-[260px] items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-950/60 px-2 transition-colors after:absolute after:inset-x-0 after:-inset-y-[11px] hover:border-verdict/50 hover:bg-verdict/5 group"
             >
               <svg
                 className="h-3 w-3 text-paper-400 group-hover:text-verdict transition-colors"

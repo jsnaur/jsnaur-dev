@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function Lightbox({
   open,
@@ -15,8 +15,13 @@ export function Lightbox({
   src: string;
   alt: string;
 }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!open) return;
+    // Focus moves into the dialog and goes back to whatever opened it on close.
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -25,6 +30,7 @@ export function Lightbox({
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handler);
+      opener?.focus();
     };
   }, [open, onClose]);
 
@@ -36,14 +42,19 @@ export function Lightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt}
           className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-ink-950/95 backdrop-blur-md"
           onClick={onClose}
         >
           <button
+            ref={closeRef}
+            type="button"
             onClick={onClose}
-            className="fixed right-5 top-5 z-10 rounded-md border border-ink-700 bg-ink-900/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-200 hover:border-navy-300 hover:text-paper-50"
+            className="fixed right-4 top-4 z-10 min-h-11 rounded-full border border-ink-700 bg-ink-900/90 px-4 text-[12px] font-medium uppercase tracking-[0.12em] text-paper-200 transition-colors hover:border-ink-600 hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400"
           >
-            close esc
+            Close
           </button>
           <motion.div
             initial={{ y: 20, opacity: 0 }}

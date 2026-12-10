@@ -4,15 +4,11 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { taracse } from "@/data/portfolio";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CaseCard } from "@/components/ui/CaseCard";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { MockupCarousel } from "@/components/ui/MockupCarousel";
 import { Reveal } from "@/components/ui/Reveal";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Lightbox } from "@/components/ui/Lightbox";
-import { StackBadges } from "@/components/ui/StackBadges";
-import { GitHubButton, LiveDemoButton } from "@/components/ui/GitHubButton";
+import { FactList, ProjectIntro, StackList } from "@/components/projects/ProjectParts";
 
 /* Auto-scrolling browser preview with manual takeover */
 function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
@@ -20,7 +16,7 @@ function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState(0);
-  const inView = useInView(containerRef, { margin: "-20%" });
+  const inView = useInView(containerRef, { margin: "-20% 0px" });
 
   useEffect(() => {
     const el = containerRef.current;
@@ -73,11 +69,12 @@ function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-verdict" />
             </span>
             <button
+              type="button"
               onClick={() => setOpen(true)}
-              className="rounded border border-ink-700 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-paper-400 hover:border-navy-300 hover:text-paper-50 transition-colors"
-              aria-label="View full mockup"
+              className="-my-2.5 inline-flex min-h-11 items-center rounded px-2 text-[11px] font-medium uppercase tracking-[0.12em] text-paper-400 transition-colors hover:bg-ink-700 hover:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-400"
+              aria-label="View the full TaraCSE landing page"
             >
-              view full ↗
+              Full page
             </button>
           </div>
         }
@@ -99,17 +96,17 @@ function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
             priority={false}
           />
         </div>
-        {/* Brass progress hairline */}
+        {/* Progress hairline: shows how far the auto-preview has travelled down the page. */}
         <div className="absolute bottom-0 left-0 right-0 h-px bg-ink-700">
           <div
-            className="h-full bg-brass-400 transition-[width] duration-150"
+            className="h-full bg-accent-400 transition-[width] duration-150"
             style={{ width: `${progress * 100}%` }}
           />
         </div>
         {/* Status overlay */}
-        <div className="pointer-events-none absolute right-3 top-12 rounded border border-ink-700 bg-ink-950/80 px-2 py-1 backdrop-blur">
-          <span className="font-mono text-[9px] uppercase tracking-wider text-paper-400">
-            {paused ? "● manual" : "▸ auto-preview"}
+        <div className="pointer-events-none absolute bottom-3 right-3 rounded border border-ink-700 bg-ink-950/85 px-2 py-1">
+          <span className="text-[11px] text-paper-400">
+            {paused ? "Scrolling by hand" : "Auto-scrolling"}
           </span>
         </div>
       </BrowserFrame>
@@ -121,8 +118,9 @@ function ScrollableLanding({ src, alt }: { src: string; alt: string }) {
 
 /* RAG architecture diagram */
 function RAGDiagram() {
-  const ref = useRef<SVGSVGElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
+  // Observed on the wrapper: the SVG is display:none on phones and would never report in view.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
   // Each node is one or two lines so longer labels never overflow the 140px box.
   const nodes: [string, string?][] = [
     ["User Query"],
@@ -134,20 +132,20 @@ function RAGDiagram() {
   ];
 
   return (
-    <div className="relative">
-      <MonoLabel className="text-navy-300">
-        argument — system architecture
-      </MonoLabel>
+    <div ref={ref} className="relative">
+      <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-paper-600">
+        How the AI answers
+      </p>
       <h3 className="mt-3 font-display text-2xl text-paper-50 sm:text-3xl">
         How a question becomes a grounded answer.
       </h3>
 
-      <div className="mt-8 overflow-x-auto pb-4">
+      <div className="mt-8 hidden overflow-x-auto pb-2 sm:block">
         <svg
-          ref={ref}
-          viewBox="0 0 980 140"
+          viewBox="0 40 980 62"
           className="min-w-[860px] w-full"
-          aria-label="RAG architecture flow"
+          role="img"
+          aria-label="RAG flow: user query, Gemini embedding, pgvector search, context injection, LLM response, rate limit of 10 requests per minute"
         >
           {nodes.map(([line1, line2], i) => {
             const x = 30 + i * 156;
@@ -161,8 +159,8 @@ function RAGDiagram() {
                   width={140}
                   height={42}
                   rx={6}
-                  fill="#131b2e"
-                  stroke="#3d63b8"
+                  fill="var(--color-ink-900)"
+                  stroke="var(--color-ink-600)"
                   strokeWidth={1}
                   initial={{ opacity: 0 }}
                   animate={inView ? { opacity: 1 } : {}}
@@ -172,16 +170,16 @@ function RAGDiagram() {
                   x={x + 70}
                   y={line2 ? 68 : singleY}
                   fontSize={11}
-                  fill="#c9d1e0"
+                  fill="var(--color-paper-200)"
                   textAnchor="middle"
-                  fontFamily="var(--font-jetbrains-mono)"
+                  className="font-mono"
                   initial={{ opacity: 0 }}
                   animate={inView ? { opacity: 1 } : {}}
                   transition={{ duration: 0.4, delay: 0.15 * i + 0.1 }}
                 >
                   <tspan x={x + 70}>{line1}</tspan>
                   {line2 && (
-                    <tspan x={x + 70} dy={13} fill="#8593ae">
+                    <tspan x={x + 70} dy={13} fill="var(--color-paper-600)">
                       {line2}
                     </tspan>
                   )}
@@ -192,7 +190,7 @@ function RAGDiagram() {
                     y1={71}
                     x2={x + 156}
                     y2={71}
-                    stroke="#6b8dd6"
+                    stroke="var(--color-accent-300)"
                     strokeWidth={1}
                     initial={{ pathLength: 0 }}
                     animate={inView ? { pathLength: 1 } : {}}
@@ -204,6 +202,28 @@ function RAGDiagram() {
           })}
         </svg>
       </div>
+
+      {/* Phones: the same flow stacked top to bottom, so every step is visible without sideways scrolling. */}
+      <ol className="mt-8 sm:hidden">
+        {nodes.map(([line1, line2], i) => (
+          <motion.li
+            key={line1}
+            className="relative pl-7"
+            initial={{ opacity: 0, y: 6 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.35, delay: 0.1 * i, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {i < nodes.length - 1 && (
+              <span aria-hidden className="absolute bottom-[-4px] left-[7px] top-[22px] w-px bg-accent-300/50" />
+            )}
+            <span aria-hidden className="absolute left-0 top-[9px] h-[15px] w-[15px] rounded-full border border-ink-600 bg-ink-900" />
+            <div className="pb-4 pt-1.5">
+              <span className="font-mono text-[13px] text-paper-200">{line1}</span>
+              {line2 && <span className="ml-2 font-mono text-[12px] text-paper-600">{line2}</span>}
+            </div>
+          </motion.li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -213,158 +233,74 @@ export function ExhibitTaraCSE() {
 
   return (
     <section
-      id="exhibit-a"
-      className="relative overflow-hidden border-b border-ink-700 px-6 py-20 sm:px-10 sm:py-28 lg:px-32 bg-gradient-to-b from-ink-950 via-ink-950 to-ink-900/40"
+      id="taracse"
+      className="relative border-b border-ink-700 px-6 py-20 sm:px-10 sm:py-24 lg:px-14"
     >
-      {/* Ambient background orbs */}
-      <div aria-hidden className="pointer-events-none absolute right-0 top-0 h-[40rem] w-[40rem] rounded-full bg-navy-500/5 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/4 h-[30rem] w-[30rem] rounded-full bg-brass-400/4 blur-3xl" />
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <SectionHeading
-              num="02"
-              eyebrow="Exhibit A"
-              titleNode={
-                <>
-                  <span style={{ color: "#6b8dd6" }}>Tara</span>
-                  <span style={{ color: "#c9a96e" }}>CSE</span>
-                  <span className="text-paper-50"> — the flagship case.</span>
-                </>
-              }
-              caption={`${taracse.tagline} · ${taracse.role} · solo build · ${taracse.period}`}
-            />
-            <div className="flex flex-col items-start gap-3 sm:items-end">
-              <LiveDemoButton href={taracse.deployed} label="Live App" className="text-sm px-5 py-3" />
-              <a
-                href={taracse.deployed}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-paper-600 transition-colors hover:text-brass-300"
-              >
-                live at{" "}
-                <span className="font-semibold text-brass-400 underline decoration-brass-400/40 underline-offset-4 transition-colors group-hover:decoration-brass-300">
-                  {taracse.domain}
-                </span>
-              </a>
-            </div>
-          </div>
+          <ProjectIntro
+            index="01"
+            kind="Live product"
+            name={taracse.name}
+            line={taracse.tagline}
+            role={taracse.role}
+            period={taracse.period}
+            links={[
+              { label: `Visit ${taracse.domain}`, href: taracse.deployed, primary: true },
+              { label: "Repository", href: taracse.github },
+              { label: "Facebook page", href: taracse.facebook },
+            ]}
+          />
         </Reveal>
 
-        {/* Movement 1 — scrollable landing preview */}
-        <Reveal delay={0.1} className="mt-14">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <Reveal delay={0.08} className="mt-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <ScrollableLanding src={taracse.desktop.landing} alt="TaraCSE landing page" />
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-paper-600">
-                hover to take control · auto-previews when idle · click &quot;view full&quot; to inspect
+              <p className="mt-3 text-sm text-paper-600">
+                The live landing page. Hover to scroll it yourself.
               </p>
             </div>
             <div className="lg:col-span-4">
-              <CaseCard filename="case_no.txt" className="h-full">
-                <div className="space-y-4">
-                  <div>
-                    <MonoLabel className="text-navy-300">CASE</MonoLabel>
-                    <p className="mt-1 font-display text-2xl text-paper-50">
-                      {taracse.caseNo}
-                    </p>
-                  </div>
-                  <ul className="space-y-2 text-sm text-paper-200">
-                    {taracse.highlights.map((h) => (
-                      <li key={h} className="flex gap-2">
-                        <span className="mt-2 block h-px w-3 shrink-0 bg-brass-400" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="border-t border-ink-700 pt-4">
-                    <StackBadges stack={taracse.stack} speed={22} />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <LiveDemoButton href={taracse.deployed} label="View Live App" className="w-full justify-center" />
-                    <GitHubButton href={taracse.github} className="w-full justify-center" />
-                  </div>
-                </div>
-              </CaseCard>
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-paper-600">What I did</p>
+              <FactList items={taracse.highlights} className="mt-3" />
+              <StackList stack={taracse.stack} className="mt-8" />
             </div>
           </div>
         </Reveal>
 
-        {/* Mobile stack — full responsive walkthrough */}
-        <Reveal delay={0.15} className="mt-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <MonoLabel className="text-navy-300">
-                exhibit a.5 — mobile responsive
-              </MonoLabel>
+        <Reveal delay={0.05} className="mt-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-paper-600">On a phone</p>
               <h3 className="mt-3 font-display text-3xl text-paper-50 sm:text-4xl">
-                Same architecture, scaled to a thumb.
+                The same app, sized for a thumb.
               </h3>
-              <p className="mt-4 max-w-md text-paper-200">
-                Every TaraCSE surface — landing, dashboard, practice, mock exam,
-                analytics — adapts cleanly to mobile. Component reuse over duplication;
-                breakpoints over rewrites.
+              <p className="mt-4 max-w-md leading-relaxed text-paper-200">
+                Landing, dashboard, practice, mock exam, and analytics all adapt to mobile.
+                Shared components and breakpoints, not a second codebase.
               </p>
-              <div className="mt-6 space-y-2 font-mono text-[11px] text-paper-400">
-                <p>◆ landing → tap to start</p>
-                <p>◆ dashboard → progress at a glance</p>
-                <p>◆ practice → infinite-scroll quizzes</p>
-                <p>◆ mock → exam-mode, timer, no shortcuts</p>
-                <p>◆ analytics → score curves, weak topics</p>
-              </div>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-6">
               <MockupCarousel
                 width={210}
                 tone="brass"
                 ariaLabel="TaraCSE mobile screens"
                 onSlideClick={setOpenImg}
                 slides={[
-                  { src: taracse.mobile.landing, alt: "TaraCSE mobile — landing" },
-                  { src: taracse.mobile.dashboard, alt: "TaraCSE mobile — dashboard" },
-                  { src: taracse.mobile.practice, alt: "TaraCSE mobile — practice" },
-                  { src: taracse.mobile.mock, alt: "TaraCSE mobile — mock exam" },
-                  { src: taracse.mobile.analytics, alt: "TaraCSE mobile — analytics" },
+                  { src: taracse.mobile.landing, alt: "TaraCSE on mobile: landing" },
+                  { src: taracse.mobile.dashboard, alt: "TaraCSE on mobile: dashboard" },
+                  { src: taracse.mobile.practice, alt: "TaraCSE on mobile: practice" },
+                  { src: taracse.mobile.mock, alt: "TaraCSE on mobile: mock exam" },
+                  { src: taracse.mobile.analytics, alt: "TaraCSE on mobile: analytics" },
                 ]}
               />
             </div>
           </div>
         </Reveal>
 
-        {/* Movement 3 — live metrics strip */}
-        <Reveal delay={0.05} className="mt-16">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              { val: "10", unit: "req/min", label: "Rate Limit / User" },
-              { val: "pgvector", unit: "", label: "Vector Engine" },
-              { val: "RAG", unit: "pipeline", label: "Retrieval System" },
-              { val: "Solo", unit: "build", label: "Authorship" },
-            ].map(({ val, unit, label }) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, scale: 0.92 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-5%" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-lg border border-ink-700 bg-ink-900/80 p-4 text-center"
-              >
-                <p className="font-display text-2xl text-paper-50 sm:text-3xl">
-                  {val}
-                  {unit && (
-                    <span className="ml-1 font-mono text-sm text-paper-600">{unit}</span>
-                  )}
-                </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper-600">
-                  {label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Movement 4 — RAG diagram */}
-        <Reveal delay={0.1} className="mt-12">
-          <div className="rounded-lg border border-ink-700 bg-ink-900/60 p-6 sm:p-10">
+        <Reveal delay={0.05} className="mt-20">
+          <div className="rounded-lg border border-ink-700 bg-ink-900 p-6 sm:p-10">
             <RAGDiagram />
           </div>
         </Reveal>

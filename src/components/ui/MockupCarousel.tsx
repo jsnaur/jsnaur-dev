@@ -26,35 +26,19 @@ type Props = {
   ariaLabel?: string;
 };
 
-const TONE_RING = {
-  navy: "ring-navy-300/60",
-  brass: "ring-brass-400/60",
-  neutral: "ring-paper-400/40",
-} as const;
-
+// Tones differ only in the active dot; the shadow is a plain grounding
+// shadow so phones sit on the page instead of glowing above it.
 const TONE_DOT_ACTIVE = {
-  navy: "bg-navy-300",
-  brass: "bg-brass-400",
+  navy: "bg-paper-200",
+  brass: "bg-accent-400",
   neutral: "bg-paper-200",
 } as const;
 
-const TONE_GLOW = {
-  navy: "drop-shadow-[0_30px_50px_rgba(107,141,214,0.45)]",
-  brass: "drop-shadow-[0_30px_50px_rgba(201,169,110,0.45)]",
-  neutral: "drop-shadow-[0_30px_50px_rgba(13,21,46,0.7)]",
-} as const;
+const GROUND_SHADOW = "drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]";
+const TONE_GLOW = { navy: GROUND_SHADOW, brass: GROUND_SHADOW, neutral: GROUND_SHADOW } as const;
 
-const TONE_GLOW_RING_COLOR = {
-  navy: "rgba(107,141,214,0.35)",
-  brass: "rgba(201,169,110,0.35)",
-  neutral: "rgba(200,200,220,0.15)",
-} as const;
-
-const TONE_PEDESTAL = {
-  navy: "bg-[radial-gradient(ellipse_at_center,rgba(107,141,214,0.32)_0%,rgba(13,21,46,0.4)_35%,transparent_70%)]",
-  brass: "bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.26)_0%,rgba(13,21,46,0.4)_35%,transparent_70%)]",
-  neutral: "bg-[radial-gradient(ellipse_at_center,rgba(13,21,46,0.55)_0%,rgba(13,21,46,0.25)_35%,transparent_70%)]",
-} as const;
+const PEDESTAL = "bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)]";
+const TONE_PEDESTAL = { navy: PEDESTAL, brass: PEDESTAL, neutral: PEDESTAL } as const;
 
 function positionStyle(rel: number) {
   if (rel === 0) {
@@ -127,8 +111,7 @@ function TiltSlide({
       }}
       className={cn(
         "relative block cursor-zoom-in rounded-[2.2rem] border-0 bg-transparent p-0",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950",
-        `ring-1 ${TONE_RING[tone]}`,
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950",
       )}
       whileTap={{ scale: 0.96 }}
     >
@@ -152,18 +135,6 @@ function TiltSlide({
         }}
       />
 
-      {/* Pulsing glow ring */}
-      <motion.div
-        className="pointer-events-none absolute inset-[-3px] rounded-[2.4rem]"
-        animate={{
-          boxShadow: [
-            `0 0 0 0px ${TONE_GLOW_RING_COLOR[tone]}`,
-            `0 0 0 6px ${TONE_GLOW_RING_COLOR[tone]}`,
-            `0 0 0 0px ${TONE_GLOW_RING_COLOR[tone]}`,
-          ],
-        }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-      />
     </motion.button>
   );
 }
@@ -180,7 +151,7 @@ export function MockupCarousel({
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(containerRef, { margin: "-15%" });
+  const inView = useInView(containerRef, { margin: "-15% 0px" });
 
   const height = Math.round(width * (2000 / 1415));
   const len = slides.length;
@@ -212,7 +183,8 @@ export function MockupCarousel({
       role="group"
       aria-roledescription="carousel"
       aria-label={ariaLabel ?? "Mockup carousel"}
-      className={cn("relative mx-auto w-full select-none", className)}
+      // overflow-x-clip: side slides fan past narrow (375px) columns; clip, not hidden, so vertical shadow and pedestal stay visible.
+      className={cn("relative mx-auto w-full select-none overflow-x-clip", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -333,7 +305,8 @@ export function MockupCarousel({
               animate={active ? { width: 24, opacity: 1 } : { width: 6, opacity: 0.5 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
               className={cn(
-                "h-1.5 rounded-full",
+                // The dot stays 6px; the after: layer gives a thumb 44px of height to hit.
+                "relative h-1.5 rounded-full after:absolute after:-inset-x-1 after:-inset-y-[19px]",
                 active ? TONE_DOT_ACTIVE[tone] : "bg-ink-700 hover:bg-ink-500",
               )}
             />
@@ -342,8 +315,8 @@ export function MockupCarousel({
       </div>
 
       {/* Caption */}
-      <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-paper-600">
-        drag · arrow keys · tap to view full
+      <p className="mt-3 text-center text-[12px] text-paper-600">
+        Swipe or use arrow keys. Tap a screen to enlarge it.
       </p>
     </div>
   );
