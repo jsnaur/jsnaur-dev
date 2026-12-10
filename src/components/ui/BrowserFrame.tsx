@@ -18,7 +18,7 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "relative rounded-xl border border-ink-700 bg-ink-900 shadow-[0_30px_80px_-30px_rgba(13,21,46,0.9)] overflow-hidden",
+        "relative rounded-xl border border-ink-700 bg-ink-900 overflow-hidden",
         className,
       )}
     >

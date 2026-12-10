@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Caveat, Inter } from "next/font/google";
 import { siteUrl } from "@/lib/site";
+import { SiteShell } from "@/components/layout/SiteShell";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz", "SOFT", "WONK"],
-});
-
+// Inter carries every heading and paragraph; one family keeps the dark theme calm.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+// Caveat is reserved for rare handwritten notes, never for body copy or headings.
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -53,10 +50,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-ink-950 text-paper-50 font-sans selection:bg-navy-500">
-        {children}
+      <body className="min-h-full bg-ink-950 text-paper-50 font-sans">
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

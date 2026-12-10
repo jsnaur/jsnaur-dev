@@ -1,237 +1,180 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
 import {
-  EmailIcon,
   LinkedInIcon,
   GitHubIcon,
   InstagramIcon,
   FacebookIcon,
+  TikTokIcon,
 } from "@/components/ui/SocialIcons";
 
-function Signature() {
-  const ref = useRef<SVGSVGElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
+const EYEBROW = "text-[12px] font-medium uppercase tracking-[0.14em] text-paper-600";
+
+type Channel = {
+  label: string;
+  handle: string;
+  href: string;
+  Icon: (props: { className?: string }) => React.JSX.Element;
+};
+
+const elsewhere: Channel[] = [
+  { label: "LinkedIn", handle: "/in/jesnartindogan", href: profile.linkedin, Icon: LinkedInIcon },
+  { label: "GitHub", handle: "@jsnaur", href: profile.github, Icon: GitHubIcon },
+  { label: "Instagram", handle: `@${profile.instagramHandle}`, href: profile.instagram, Icon: InstagramIcon },
+];
+
+/* Where Jesnar posts content documenting and promoting what he builds. */
+const buildChannels: Channel[] = [
+  { label: "TikTok", handle: `@${profile.tiktokHandle}`, href: profile.tiktok, Icon: TikTokIcon },
+  { label: "Facebook", handle: `@${profile.facebookHandle}`, href: profile.facebook, Icon: FacebookIcon },
+];
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+    } catch {
+      return; // Clipboard blocked: the mailto link beside this still works.
+    }
+    setCopied(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
-    <svg
-      ref={ref}
-      viewBox="0 0 240 90"
-      className="h-20 w-56"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <button
+      type="button"
+      onClick={copy}
+      className="relative inline-flex h-11 min-w-[8.5rem] items-center justify-center overflow-hidden rounded-md border border-ink-700 px-5 text-[12px] font-medium uppercase tracking-[0.12em] text-paper-50 transition-[border-color,background-color,transform] duration-150 ease-out hover:border-ink-600 hover:bg-ink-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400"
     >
-      {/* J */}
-      <motion.path
-        d="M30 14 L30 60 Q30 74 16 70"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 1, delay: 0.1, ease: "easeInOut" }}
-      />
-      {/* T */}
-      <motion.path
-        d="M70 14 L120 14 M95 14 L95 70"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 1, delay: 0.7, ease: "easeInOut" }}
-      />
-      {/* T */}
-      <motion.path
-        d="M150 14 L210 14 M180 14 L180 70"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 1, delay: 1.3, ease: "easeInOut" }}
-      />
-      {/* Underline flourish */}
-      <motion.path
-        d="M14 80 Q120 90 226 78"
-        stroke="#c9a96e"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 1.2, delay: 2, ease: "easeInOut" }}
-      />
-    </svg>
+      {/* Label swaps by sliding up, so the confirmation reads as a result of the press. */}
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          initial={{ y: 14, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -14, opacity: 0 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className={copied ? "text-verdict" : undefined}
+        >
+          {copied ? "Copied" : "Copy email"}
+        </motion.span>
+      </AnimatePresence>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email address copied" : ""}
+      </span>
+    </button>
   );
 }
 
-type Contact = {
-  label: string;
-  value: string;
-  href: string;
-  Icon: (props: { className?: string }) => React.JSX.Element;
-  external: boolean;
-};
-
-const contacts: Contact[] = [
-  {
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    Icon: EmailIcon,
-    external: false,
-  },
-  {
-    label: "LinkedIn",
-    value: "/jesnartindogan",
-    href: profile.linkedin,
-    Icon: LinkedInIcon,
-    external: true,
-  },
-  {
-    label: "GitHub",
-    value: "@jsnaur",
-    href: profile.github,
-    Icon: GitHubIcon,
-    external: true,
-  },
-  {
-    label: "Instagram",
-    value: `@${profile.instagramHandle}`,
-    href: profile.instagram,
-    Icon: InstagramIcon,
-    external: true,
-  },
-  {
-    label: "Facebook",
-    value: `@${profile.facebookHandle}`,
-    href: profile.facebook,
-    Icon: FacebookIcon,
-    external: true,
-  },
-];
-
-function ContactGrid() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
+function ChannelList({ title, note, channels }: { title: string; note?: string; channels: Channel[] }) {
   return (
-    <div
-      ref={ref}
-      className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
-    >
-      {contacts.map(({ label, value, href, Icon, external }, i) => (
-        <motion.a
-          key={label}
-          href={href}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noreferrer" : undefined}
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative flex flex-col items-center gap-3 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/70 px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brass-400/60 hover:bg-ink-900 hover:shadow-[0_18px_40px_-22px_rgba(201,169,110,0.5)]"
-        >
-          {/* hover sheen */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-brass-400/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-          />
-          <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-ink-700 bg-ink-950/80 text-paper-300 transition-all duration-300 group-hover:scale-110 group-hover:border-brass-400/50 group-hover:text-brass-400">
-            <Icon />
-          </span>
-          <span className="relative">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-300 transition-colors group-hover:text-paper-50">
-              {label}
-            </span>
-            <span className="mt-0.5 block max-w-[10rem] truncate font-mono text-[10px] text-paper-600 transition-colors group-hover:text-paper-400">
-              {value}
-            </span>
-          </span>
-        </motion.a>
-      ))}
+    <div>
+      <p className={EYEBROW}>{title}</p>
+      {note && <p className="mt-3 max-w-md leading-relaxed text-paper-400">{note}</p>}
+      <ul className="mt-5 divide-y divide-ink-700 border-y border-ink-700">
+        {channels.map(({ label, handle, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group -mx-3 flex min-h-14 items-center gap-4 rounded-md px-3 transition-colors hover:bg-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-400"
+            >
+              <Icon className="h-[18px] w-[18px] shrink-0 text-paper-400 transition-colors group-hover:text-paper-50" />
+              <span className="text-[15px] font-medium text-paper-50">{label}</span>
+              <span className="ml-auto truncate text-sm text-paper-600 transition-colors group-hover:text-paper-400">
+                {handle}
+              </span>
+              <span
+                aria-hidden
+                className="text-paper-600 transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper-50"
+              >
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export function ClosingSection() {
   return (
-    <section
-      id="closing"
-      className="relative overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-32"
-    >
-      {/* Ambient background — matches hero / exhibit treatment */}
-      <div
-        aria-hidden
-        className="anim-orb-a pointer-events-none absolute left-1/2 top-1/3 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-navy-500/8 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="anim-orb-b pointer-events-none absolute bottom-0 right-1/4 h-[24rem] w-[24rem] rounded-full bg-brass-400/5 blur-3xl"
-      />
-
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
+    <section id="closing" className="relative px-6 py-16 sm:px-10 sm:py-20 lg:px-14">
+      <div className="mx-auto max-w-7xl">
         <Reveal>
-          <SectionHeading
-            num="07"
-            eyebrow="Closing Statement"
-            title=""
-            align="center"
-          />
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <p className="mt-6 max-w-3xl font-display text-3xl leading-tight text-paper-50 sm:text-4xl md:text-5xl">
-            &ldquo;Currently debugging software.{" "}
-            <br className="hidden sm:block" />
-            Ultimately preparing to debug the{" "}
-            <em className="text-brass-400 not-italic font-display">justice</em>{" "}
-            system.&rdquo;
+          <p className="flex items-start gap-2.5 text-sm text-paper-400">
+            <span className="relative mt-1.5 flex h-2 w-2 shrink-0" aria-hidden>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-verdict opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-verdict" />
+            </span>
+            {profile.status}
           </p>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-paper-400">
-            — {profile.name}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.2} className="mt-14 w-full">
-          <MonoLabel as="p" className="text-navy-300">
-            let&apos;s talk — pick any channel
-          </MonoLabel>
-          <div className="mt-6">
-            <ContactGrid />
+          <p className={`${EYEBROW} mt-10`}>Email</p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-3 inline-block break-words font-display text-[1.45rem] text-paper-50 underline decoration-ink-600 decoration-1 underline-offset-[6px] sm:underline-offset-[10px] transition-colors hover:decoration-paper-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400 sm:text-5xl lg:text-6xl"
+          >
+            {profile.email}
+          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={`mailto:${profile.email}`}>Write to me</Button>
+            <CopyEmail />
+            <Button href={profile.resumeHref} variant="outline">
+              Résumé (PDF)
+            </Button>
           </div>
         </Reveal>
 
-        <Reveal delay={0.3}>
-          <div className="mt-16 flex items-center gap-5">
-            <div className="text-paper-50">
-              <Signature />
-            </div>
-            <div className="relative h-14 w-14 overflow-hidden rounded-full border border-brass-400/60">
-              <Image
-                src="/jsnaur-portrait.png"
-                alt="Jesnar Tindogan"
-                fill
-                sizes="56px"
-                className="object-cover"
-              />
-            </div>
-          </div>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-paper-600">
-            {profile.name} · {profile.location} · 2026
-          </p>
+        <div className="mt-20 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
+          <Reveal delay={0.06}>
+            <ChannelList title="Elsewhere" channels={elsewhere} />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <ChannelList
+              title="Follow the build"
+              note="I make content documenting and promoting TaraCSE, Getsmo, and whatever I launch next."
+              channels={buildChannels}
+            />
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1} className="mt-24">
+          <figure className="border-t border-ink-700 pt-12">
+            <blockquote className="max-w-3xl font-display text-2xl leading-snug text-paper-50 sm:text-3xl">
+              &ldquo;Currently debugging software. Ultimately preparing to debug the justice system.&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-paper-600">
+              {profile.name}, {profile.location}
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <Reveal delay={0.4} className="mt-20 w-full">
-          <div className="border-t border-ink-700 pt-6">
-            <MonoLabel className="text-paper-600">
-              case closed. § 06 of 06 · built with next.js 16 ·{" "}
-              <a
-                href="https://github.com/jsnaur"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-brass-400"
-              >
-                view source ↗
-              </a>
-            </MonoLabel>
-          </div>
-        </Reveal>
+        <div className="mt-20 flex flex-wrap items-center gap-x-2 border-t border-ink-700 pt-6 text-[12px] text-paper-600">
+          <span>Built with Next.js 16.</span>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="-my-3 inline-flex min-h-11 items-center underline decoration-ink-600 underline-offset-4 transition-colors hover:text-paper-50"
+          >
+            View source on GitHub
+          </a>
+        </div>
       </div>
     </section>
   );

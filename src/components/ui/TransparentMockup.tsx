@@ -28,20 +28,20 @@ type Props = {
 };
 
 const TONE_HOVER = {
-  navy: "group-hover:drop-shadow-[0_28px_44px_rgba(107,141,214,0.45)]",
-  brass: "group-hover:drop-shadow-[0_28px_44px_rgba(201,169,110,0.45)]",
-  neutral: "group-hover:drop-shadow-[0_28px_44px_rgba(13,21,46,0.7)]",
+  navy: "group-hover:drop-shadow-[0_28px_44px_rgba(0,0,0,0.7)]",
+  brass: "group-hover:drop-shadow-[0_28px_44px_rgba(0,0,0,0.7)]",
+  neutral: "group-hover:drop-shadow-[0_28px_44px_rgba(0,0,0,0.7)]",
 } as const;
 
 const TONE_PEDESTAL = {
-  navy: "bg-[radial-gradient(ellipse_at_center,rgba(107,141,214,0.28)_0%,rgba(13,21,46,0.4)_35%,transparent_70%)]",
-  brass: "bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.22)_0%,rgba(13,21,46,0.4)_35%,transparent_70%)]",
-  neutral: "bg-[radial-gradient(ellipse_at_center,rgba(13,21,46,0.55)_0%,rgba(13,21,46,0.25)_35%,transparent_70%)]",
+  navy: "bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05)_0%,rgba(0,0,0,0.4)_35%,transparent_70%)]",
+  brass: "bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05)_0%,rgba(0,0,0,0.4)_35%,transparent_70%)]",
+  neutral: "bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.25)_35%,transparent_70%)]",
 } as const;
 
 const TONE_SHINE = {
-  navy: "rgba(107,141,214,0.14)",
-  brass: "rgba(201,169,110,0.14)",
+  navy: "rgba(255,255,255,0.08)",
+  brass: "rgba(255,255,255,0.08)",
   neutral: "rgba(255,255,255,0.08)",
 } as const;
 
@@ -76,7 +76,7 @@ function Inner({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-12%" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -142,7 +142,7 @@ function Inner({
           style={{ width: `${width}px`, height: `${height}px` }}
           className={cn(
             "h-auto select-none transition-[filter] duration-500",
-            "drop-shadow-[0_18px_28px_rgba(13,21,46,0.55)]",
+            "drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)]",
             TONE_HOVER[tone],
           )}
         />
