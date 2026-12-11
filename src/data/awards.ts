@@ -118,7 +118,7 @@ export const awards: Award[] = [
     storyTitle: "CraveIt",
     tagline: "Crave it. Order it. Devour it.",
     summary:
-      "I was the project manager of Branch 0 during Alliance Software's 2026 Summer Bridge internship, where we built CraveIt, a food ordering web app. I was recognized as the outstanding project manager of the program, and Branch 0 received a Certificate of Merit for outstanding performance among the intern teams. At the awarding, I was chosen as CIT-U's intern representative to share my experience of the internship.",
+      "I was the project manager and a full-stack developer of Branch 0 during Alliance Software's 2026 Summer Bridge internship, where we built CraveIt, a food ordering web app. I was recognized as the outstanding project manager of the program, and Branch 0 received a Certificate of Merit for outstanding performance among the intern teams. At the awarding, I was chosen as CIT-U's intern representative to share my experience of the internship.",
     facts: [
       { label: "Team award", value: "Certificate of Merit" },
       { label: "My role", value: "Project Manager & Full-Stack Developer" },
