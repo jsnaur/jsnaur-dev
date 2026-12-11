@@ -17,7 +17,6 @@ const work = [
     href: "/projects#taracse",
     img: taracse.desktop.landing,
     alt: "TaraCSE landing page",
-    note: "building this one now",
   },
   {
     name: getsmo.name,
@@ -30,10 +29,11 @@ const work = [
   {
     name: tagumpai.name,
     line: "Review platform for LET and NAPOLCOM examinees.",
-    role: `${tagumpai.role} · ${tagumpai.course}`,
+    role: tagumpai.role,
     href: "/projects#tagumpai",
     img: tagumpai.screenshot.src,
     alt: tagumpai.screenshot.alt,
+    note: "launching soon",
   },
 ];
 

@@ -5,7 +5,8 @@ import { cn } from "@/lib/cn";
 
 /**
  * A handwritten margin note with an arrow that draws itself in when scrolled
- * into view. The site's one handwritten voice: used once, on the live project.
+ * into view. The site's one handwritten voice: used once, on the project not yet launched.
+ * The arrow rises from the note to point up into the screenshot above it.
  */
 export function HandNote({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -15,7 +16,7 @@ export function HandNote({ children, className }: { children: React.ReactNode; c
       whileInView="shown"
       viewport={{ once: true, margin: "-15% 0px" }}
     >
-      <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden className="mb-1 -scale-x-100">
+      <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden className="mb-3 rotate-180">
         <motion.path
           d="M3 4c10 1 22 6 30 16 2.5 3 4 6 5 9"
           stroke="currentColor"

@@ -23,7 +23,9 @@ export function HomeHero() {
           {/* Each line rises out of its own mask: the name arrives like a printed title, not a fade. */}
           <h1 className="mt-5 font-display text-[3.5rem] leading-[0.95] tracking-[-0.045em] text-paper-50 sm:text-7xl xl:text-[5.75rem]">
             {nameLines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
+              // Padding makes room for descenders (the g) inside the mask; the
+              // matching negative margin keeps the tight line spacing.
+              <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.2em]">
                 <span
                   className="anim-line-rise block"
                   style={{ animationDelay: `${0.12 + i * 0.09}s` }}

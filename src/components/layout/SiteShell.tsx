@@ -7,6 +7,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { pages, profile } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
 import { CloseIcon, MenuIcon, NavIcon, PanelIcon } from "./NavIcons";
+import { AirflowBackground } from "./AirflowBackground";
 import { PaperJetCursor } from "./PaperJetCursor";
 import { JetToggle, ThemeCycleButton, ThemeSwitch } from "./ThemeSwitch";
 
@@ -156,6 +157,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AirflowBackground />
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-paper-50 focus:px-3 focus:py-2 focus:text-sm focus:text-ink-950"
@@ -319,7 +321,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         id="content"
         inert={drawerOpen}
         style={{ "--rail": `${railWidth}px` } as React.CSSProperties}
-        className="pt-14 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:pl-[var(--rail)] lg:pt-0"
+        className="relative pt-14 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:pl-[var(--rail)] lg:pt-0"
       >
         {children}
       </div>
