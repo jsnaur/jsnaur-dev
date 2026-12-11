@@ -118,7 +118,7 @@ export const awards: Award[] = [
     storyTitle: "CraveIt",
     tagline: "Crave it. Order it. Devour it.",
     summary:
-      "I was the project manager of Group I during Alliance Software's 2026 Summer Bridge internship, where we built CraveIt, a food ordering web app. I was recognized as the outstanding project manager of the program, and Group I received a Certificate of Merit for outstanding performance among the intern teams. At the awarding, I was chosen as CIT-U's intern representative to share my experience of the internship.",
+      "I was the project manager of Branch 0 during Alliance Software's 2026 Summer Bridge internship, where we built CraveIt, a food ordering web app. I was recognized as the outstanding project manager of the program, and Branch 0 received a Certificate of Merit for outstanding performance among the intern teams. At the awarding, I was chosen as CIT-U's intern representative to share my experience of the internship.",
     facts: [
       { label: "Team award", value: "Certificate of Merit" },
       { label: "My role", value: "Project Manager & Full-Stack Developer" },
@@ -132,8 +132,8 @@ export const awards: Award[] = [
     photos: [
       {
         src: `${ALLIANCE}/team-group-merit.webp`,
-        alt: "Group I holding their Certificates of Merit with the Alliance Software team",
-        caption: "Group I, Certificate of Merit",
+        alt: "Branch 0 holding their Certificates of Merit with the Alliance Software team",
+        caption: "Branch 0, Certificate of Merit",
         shape: "landscape",
       },
       {
@@ -146,7 +146,7 @@ export const awards: Award[] = [
     certificates: [
       {
         src: `${ALLIANCE}/certificates.webp`,
-        alt: "Alliance Certificate of Completion and Certificates of Merit for Jesnar T. Tindogan and Group I",
+        alt: "Alliance Certificate of Completion and Certificates of Merit for Jesnar T. Tindogan and Branch 0",
         label: "Completion and Merit certificates",
       },
     ],

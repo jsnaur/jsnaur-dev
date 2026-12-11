@@ -50,6 +50,11 @@ patterns, never that site's content, source, images, or lines (including its
   `/projects`, `/awards`, `/leadership`, `/events`, `/contact`. Home previews the
   other tabs with a "See all" link each. Inner pages open with `PageHeader`
   (`03 / Projects`, big title, one-line summary).
+- **Background** (owner asked for it): `AirflowBackground`, one fixed canvas behind
+  every page. Hairline streamlines in `paper-400` at 10% (9% on light) drift slowly,
+  part around the pointer, take a short wake from the paper jet, and speed up on
+  scroll; a tap pushes them on phones. No accent colour, glow, blur, or particles; a
+  still frame under reduced motion. Keep it texture, never a feature.
 - **Palette** (tokens in `src/app/globals.css`, never raw hex in components):
   `ink-*` surfaces (#000 base, #0d0d0d cards, #171717 raised, #262626 borders),
   `paper-*` text, `accent-*` blue (#2563eb fills, #60a5fa text on black) as the single
@@ -57,7 +62,7 @@ patterns, never that site's content, source, images, or lines (including its
   (brass = accent, navy = neutral grey); replace them as sections are cleaned.
 - **Type**: Inter (`font-display` and `font-sans`) for everything; headings at weight
   500 with negative tracking. Caveat (`font-hand`) only for a rare handwritten note
-  (currently one: "building this one now" on TaraCSE). System mono (`font-mono`) only
+  (currently one: "launching soon" on Tagumpai, Home). System mono (`font-mono`) only
   for small metadata like dates and the clock.
 - **Labels**: small uppercase sans, 12px, tracking 0.14em, `paper-600`. No `§`.
 - **Structure**: sections use `SectionHeading` (eyebrow + title), wrap entrances in

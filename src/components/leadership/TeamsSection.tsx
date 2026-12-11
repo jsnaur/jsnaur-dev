@@ -24,18 +24,21 @@ export function TeamsSection() {
               key={team.id}
               id={team.id}
               className={cn(
-                "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12",
+                "grid grid-cols-1 gap-8 xl:grid-cols-12 xl:gap-12",
                 i > 0 && "mt-16 border-t border-ink-700 pt-16 sm:mt-20 sm:pt-20",
               )}
             >
-              <Reveal className="lg:col-span-4">
+              <Reveal className="xl:col-span-5">
                 <p className={cn(EYEBROW, "flex items-center gap-3")}>
                   <span className="font-mono tabular-nums tracking-normal">{String(i + 1).padStart(2, "0")}</span>
                   <span aria-hidden className="h-px w-6 bg-ink-600" />
                   <span>{team.period}</span>
                 </p>
                 <h2 className="mt-4 font-display text-4xl text-paper-50 sm:text-5xl">{team.name}</h2>
-                {"context" in team && <p className="mt-3 text-paper-200">{team.context}</p>}
+                {/* Kept to one line from 640px up; below that it may wrap rather than overflow. */}
+                {"context" in team && (
+                  <p className="mt-3 text-sm text-paper-200 sm:whitespace-nowrap sm:text-base">{team.context}</p>
+                )}
                 <p className={cn("text-paper-400", "context" in team ? "mt-1" : "mt-3")}>{team.role}</p>
                 {team.projectHref && team.linkLabel && (
                   <Link
@@ -50,7 +53,7 @@ export function TeamsSection() {
                 )}
               </Reveal>
 
-              <Reveal delay={0.08} className="lg:col-span-8">
+              <Reveal delay={0.08} className="xl:col-span-7">
                 {/* One extra photo sits beside the lead as a narrow column; two or more go in a row underneath. */}
                 <div
                   className={cn(
@@ -62,7 +65,7 @@ export function TeamsSection() {
                   <PhotoTile
                     {...lead}
                     onOpen={setOpen}
-                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    sizes="(max-width: 1280px) 100vw, 55vw"
                     className={cn(
                       "aspect-[3/2]",
                       rest.length === 1 && "col-span-3 sm:col-span-2",
