@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { useIntroCovering } from "@/components/intro/phase";
 import type { Topic } from "@/data/dialogue";
 
 const MS_PER_CHARACTER = 22;
@@ -46,8 +47,11 @@ function Line({ text, link }: { text: string; link?: Topic["link"] }) {
   const shown = reduce ? text.length : count;
   const typing = shown < text.length;
 
+  // Under the intro cover nobody can see it type, so it waits.
+  const covered = useIntroCovering();
+
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || covered) return;
     const timer = window.setInterval(() => {
       setCount((c) => {
         if (c >= text.length) {
@@ -58,7 +62,7 @@ function Line({ text, link }: { text: string; link?: Topic["link"] }) {
       });
     }, MS_PER_CHARACTER);
     return () => window.clearInterval(timer);
-  }, [text, reduce]);
+  }, [text, reduce, covered]);
 
   return (
     <div className={cn(shellClass, "relative")}>

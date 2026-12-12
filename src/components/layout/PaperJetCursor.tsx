@@ -353,11 +353,13 @@ function Jet() {
     <>
       <canvas
         ref={canvasRef}
+        data-jet-cursor
         aria-hidden
         className="pointer-events-none fixed inset-0 z-[9998] h-full w-full"
       />
       <div
         ref={rootRef}
+        data-jet-cursor
         aria-hidden
         style={{ width: SIZE, height: SIZE, opacity: 0, transform: "translate3d(-100px,-100px,0)" }}
         className="pointer-events-none fixed left-0 top-0 z-[9999] select-none will-change-transform"
@@ -372,17 +374,23 @@ function Jet() {
           style={{ perspective: 200, transformStyle: "preserve-3d" }}
           className="h-full w-full will-change-transform"
         >
-          {/* Top-down folded dart, nose up. Token fills flip with the theme. */}
-          <svg viewBox="0 0 28 28" width={SIZE} height={SIZE} className="overflow-visible">
-            <path d="M14 3.4 4 24.6 12 21.8 14 26.2 16 21.8 24 24.6Z" fill="rgba(0,0,0,0.18)" transform="translate(0 1.4)" />
-            <path d="M14 1.5 3 23.8 11.6 20.6Z" className="fill-paper-50 stroke-ink-950" strokeWidth={0.8} strokeLinejoin="round" />
-            <path d="M14 1.5 25 23.8 16.4 20.6Z" className="fill-paper-200 stroke-ink-950" strokeWidth={0.8} strokeLinejoin="round" />
-            <path d="M14 1.5 11.6 20.6 13.3 25 14 23Z" className="fill-paper-400 stroke-ink-950" strokeWidth={0.6} strokeLinejoin="round" />
-            <path d="M14 1.5 16.4 20.6 14.7 25 14 23Z" className="fill-paper-600 stroke-ink-950" strokeWidth={0.6} strokeLinejoin="round" />
-          </svg>
+          <JetGlyph size={SIZE} />
         </div>
       </div>
     </>
+  );
+}
+
+/** Top-down folded dart, nose up. Token fills flip with the theme. */
+export function JetGlyph({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 28 28" width={size} height={size} className="overflow-visible">
+      <path d="M14 3.4 4 24.6 12 21.8 14 26.2 16 21.8 24 24.6Z" fill="rgba(0,0,0,0.18)" transform="translate(0 1.4)" />
+      <path d="M14 1.5 3 23.8 11.6 20.6Z" className="fill-paper-50 stroke-ink-950" strokeWidth={0.8} strokeLinejoin="round" />
+      <path d="M14 1.5 25 23.8 16.4 20.6Z" className="fill-paper-200 stroke-ink-950" strokeWidth={0.8} strokeLinejoin="round" />
+      <path d="M14 1.5 11.6 20.6 13.3 25 14 23Z" className="fill-paper-400 stroke-ink-950" strokeWidth={0.6} strokeLinejoin="round" />
+      <path d="M14 1.5 16.4 20.6 14.7 25 14 23Z" className="fill-paper-600 stroke-ink-950" strokeWidth={0.6} strokeLinejoin="round" />
+    </svg>
   );
 }
 

@@ -88,6 +88,34 @@ html.jet-cursor [contenteditable="true"] {
   cursor: text !important;
 }
 
+/* First-visit cover (ThrowIntro). The classes are set on <html> before paint.
+   While it is up the page holds: no scroll, and entrances wait to be seen. */
+.intro-cover {
+  display: none;
+}
+html.intro .intro-cover,
+html.intro-flight .intro-cover {
+  display: block;
+}
+html.intro {
+  overflow: hidden;
+}
+html.intro :is(.anim-line-rise, .anim-fade-up, .anim-fade-in) {
+  animation-play-state: paused;
+}
+/* The thrown jet is the cursor until it lands. */
+html.intro [data-jet-cursor],
+html.intro-flight [data-jet-cursor] {
+  visibility: hidden;
+}
+html.intro.jet-cursor .intro-cover,
+html.intro.jet-cursor .intro-cover * {
+  cursor: grab !important;
+}
+html.intro.jet-cursor .intro-cover button {
+  cursor: pointer !important;
+}
+
 /* Social deck (SocialStack). Tiles sit in a flat row by default; with a mouse
    they fold into a stack (each tucked 7px further right, smaller and fainter)
    and fan back out when the group is hovered or focused. The deck reserves only
