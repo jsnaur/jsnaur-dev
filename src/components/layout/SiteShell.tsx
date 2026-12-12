@@ -10,6 +10,8 @@ import { CloseIcon, MenuIcon, NavIcon, PanelIcon } from "./NavIcons";
 import { AirflowBackground } from "./AirflowBackground";
 import { PaperJetCursor } from "./PaperJetCursor";
 import { JetToggle, ThemeCycleButton, ThemeSwitch } from "./ThemeSwitch";
+import { ThrowIntro } from "@/components/intro/ThrowIntro";
+import { useIntroCovering } from "@/components/intro/phase";
 
 const RAIL_COLLAPSED = 60;
 const RAIL_EXPANDED = 248;
@@ -131,6 +133,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const time = useManilaTime();
+  const covered = useIntroCovering();
   const railWidth = collapsed ? RAIL_COLLAPSED : RAIL_EXPANDED;
 
   useEffect(() => {
@@ -158,6 +161,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <AirflowBackground />
+      {/* First in the order, so Tab reaches its Skip button before the held page. */}
+      <ThrowIntro active={pathname === "/"} />
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-paper-50 focus:px-3 focus:py-2 focus:text-sm focus:text-ink-950"
@@ -168,6 +173,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       {/* Desktop rail */}
       <aside
         aria-label="Site navigation"
+        inert={covered}
         style={{ width: railWidth }}
         className="fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-ink-700 bg-ink-950 transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:flex"
       >
@@ -224,7 +230,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       {/* Mobile top bar */}
       {/* Menu button sits on the same side the drawer opens from. */}
       <header
-        inert={drawerOpen}
+        inert={drawerOpen || covered}
         className="fixed inset-x-0 top-0 z-40 grid h-14 grid-cols-[44px_1fr_44px] items-center border-b border-ink-700 bg-ink-950/90 px-2 backdrop-blur lg:hidden"
       >
         <button
@@ -319,7 +325,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <div
         id="content"
-        inert={drawerOpen}
+        inert={drawerOpen || covered}
         style={{ "--rail": `${railWidth}px` } as React.CSSProperties}
         className="relative pt-14 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:pl-[var(--rail)] lg:pt-0"
       >

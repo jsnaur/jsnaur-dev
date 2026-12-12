@@ -3,6 +3,7 @@ import { Caveat, Inter } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { themeInitScript } from "@/lib/theme-script";
+import { introInitScript } from "@/lib/intro-script";
 import "./globals.css";
 
 // Inter carries every heading and paragraph; one family keeps the dark theme calm.
@@ -58,6 +59,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
       </head>
       <body className="min-h-full bg-ink-950 text-paper-50 font-sans">
         <SiteShell>{children}</SiteShell>

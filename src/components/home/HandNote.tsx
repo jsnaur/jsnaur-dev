@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn";
 
 /**
  * A handwritten margin note with an arrow that draws itself in when scrolled
- * into view. The site's one handwritten voice: used once, on the project not yet launched.
- * The arrow rises from the note to point up into the screenshot above it.
+ * into view. The site's one handwritten voice, kept rare: the project not yet
+ * launched, and the jet on the intro cover. The arrow rises up and to the left.
  */
 export function HandNote({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
