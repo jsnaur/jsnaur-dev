@@ -98,12 +98,34 @@ function AwardBlock({ award, index, onOpen }: { award: Award; index: string; onO
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <Reveal delay={0.06} className="lg:col-span-7">
-          <PhotoTile
-            {...award.hero}
-            onOpen={onOpen}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="aspect-[3/2]"
-          />
+          <div className="relative">
+            <PhotoTile
+              {...award.hero}
+              onOpen={onOpen}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="aspect-[3/2]"
+            />
+            {/* Sibling of the tile, not a child: the tile is already a button. */}
+            {award.video && (
+              <a
+                href={award.video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/video mt-3 flex min-h-11 w-fit items-center gap-2.5 rounded-full border border-ink-700 bg-black/75 sm:absolute sm:right-3 sm:top-3 sm:mt-0 pl-4 pr-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-black active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400 motion-reduce:transition-none"
+              >
+                <svg aria-hidden viewBox="0 0 10 12" className="h-3 w-2.5 fill-current">
+                  <path d="M0 0l10 6-10 6z" />
+                </svg>
+                {award.video.label}
+                <span
+                  aria-hidden
+                  className="transition-transform duration-200 ease-out group-hover/video:-translate-y-0.5 group-hover/video:translate-x-0.5 motion-reduce:transition-none"
+                >
+                  &#8599;
+                </span>
+              </a>
+            )}
+          </div>
         </Reveal>
 
         <Reveal delay={0.12} className="lg:col-span-5">
