@@ -44,6 +44,8 @@ export type Award = {
   summary: string;
   facts: AwardFact[];
   hero: AwardPhoto;
+  /** Public video of the moment in the hero photo, hosted elsewhere. */
+  video?: { url: string; label: string };
   photos: AwardPhoto[];
   certificates: AwardCertificate[];
   project?: AwardProject;
@@ -76,6 +78,7 @@ export const awards: Award[] = [
       caption: "Pitching Tingog to the judges",
       shape: "landscape",
     },
+    video: { url: "https://www.facebook.com/share/v/1ByeuaAzVg/", label: "Watch the pitch on Facebook" },
     photos: [
       {
         src: `${IBPAP}/build-hardware.webp`,
